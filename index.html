@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Servo Control</title>
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 10px; justify-content: center; margin-top: 50px; }
+        button { width: 80px; height: 80px; font-size: 20px; cursor: pointer; }
+        .center { grid-column: 2; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">Sterowanie Serwami</h2>
+    <div class="grid">
+        <button onclick="move('w')" style="grid-column: 2;">▲</button>
+        <button onclick="move('a')" style="grid-column: 1;">◀</button>
+        <button onclick="move(' ')" style="grid-column: 2;">■</button>
+        <button onclick="move('d')" style="grid-column: 3;">▶</button>
+        <button onclick="move('s')" style="grid-column: 2;">▼</button>
+    </div>
+    <div style="text-align:center; margin-top: 20px;">
+        <button onclick="move('p')" style="width: 120px;">Prezentacja</button>
+    </div>
+
+    <script>
+        function move(key) {
+            fetch(`/move?key=${encodeURIComponent(key)}`);
+        }
+    </script>
+</body>
+</html>
